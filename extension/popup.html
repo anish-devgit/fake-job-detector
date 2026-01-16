@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fake Job Detector</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <div class="header">
+      <h1>🛡️ Fake Job Detector</h1>
+      <p class="subtitle">AI-Powered Protection</p>
+    </div>
+
+    <div id="loading" class="loading">
+      <div class="spinner"></div>
+      <p>Analyzing job posting...</p>
+    </div>
+
+    <div id="no-analysis" class="no-analysis" style="display: none;">
+      <div class="icon">🔍</div>
+      <h2>No Analysis Yet</h2>
+      <p>Navigate to a job posting on LinkedIn, Indeed, Glassdoor, or other supported sites.</p>
+    </div>
+
+    <div id="result" class="result" style="display: none;">
+      <div class="risk-badge">
+        <div class="risk-icon" id="risk-icon">🟢</div>
+        <div class="risk-info">
+          <div class="risk-level" id="risk-level">LOW RISK</div>
+          <div class="risk-probability" id="risk-probability">15% fraud probability</div>
+        </div>
+      </div>
+
+      <div class="details">
+        <div class="detail-section">
+          <h3>Analysis</h3>
+          <p id="explanation" class="explanation-text"></p>
+        </div>
+
+        <div class="detail-section" id="keywords-section" style="display: none;">
+          <h3>Suspicious Keywords</h3>
+          <div id="keywords" class="keywords-container"></div>
+        </div>
+
+        <div class="detail-section">
+          <h3>About This Analysis</h3>
+          <p class="info-text">This AI model was trained on 17,880 job postings using explainable NLP techniques.</p>
+        </div>
+      </div>
+
+      <button id="reanalyze" class="btn-primary">Re-analyze Current Page</button>
+    </div>
+
+    <div class="footer">
+      <a href="https://github.com/yourusername/fake-job-detector" target="_blank">GitHub</a>
+      <span>•</span>
+      <a href="#" id="settings">Settings</a>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
